@@ -1,1 +1,27 @@
-<!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1"><title>AirControl • Демонстрация</title><style>body{background:#102840;color:white;font:17px/1.5 system-ui;max-width:510px;margin:5vh auto;padding:20px}canvas{width:100%;background:#193952;border-radius:20px}input{width:100%;accent-color:#80e3cb}b,small{color:#80e3cb}button{padding:12px;border:0;border-radius:9px;background:#80e3cb;font-size:16px}</style><small>МИХАИЛ ПРОХОРОВ / COMPUTER VISION</small><h1>AirControl Ready</h1>Сдвиньте ползунок вправо, чтобы соединить пальцы. <canvas width=600 height=440 id=c></canvas><label>Степень сжатия<input type=range id=r value=0></label><p><b id=o></b></p><button onclick="r.value=0;draw()">Разжать пальцы</button><p>Интерактивная иллюстрация на основе двух тестовых поз из Python. Порог условный. Камера и системная мышь не используются.</p><script>const [a,b]=[[[0.0, 64.68], [-33.6, 47.04], [-62.4, 29.4], [-76.8, 5.88], [-86.4, -14.7], [-38.4, 14.7], [-38.4, -23.52], [-38.4, -49.98], [-38.4, -73.5], [0.0, 8.82], [0.0, -32.34], [0.0, -58.8], [0.0, -82.32], [36.0, 16.17], [38.4, -20.58], [40.8, -41.16], [43.2, -58.8], [67.2, 29.4], [76.8, 2.94], [81.6, -14.7], [86.4, -29.4]], [[0.0, 64.68], [-33.6, 47.04], [-62.4, 29.4], [-76.8, 5.88], [-44.8, -70.14], [-38.4, 14.7], [-38.4, -23.52], [-38.4, -49.98], [-38.4, -73.5], [0.0, 8.82], [0.0, -32.34], [0.0, -58.8], [0.0, -82.32], [36.0, 16.17], [38.4, -20.58], [40.8, -41.16], [43.2, -58.8], [67.2, 29.4], [76.8, 2.94], [81.6, -14.7], [86.4, -29.4]]],g=c.getContext('2d');function draw(){let p=a.map((v,i)=>v.map((x,j)=>300-j*65+2.2*(x+(b[i][j]-x)*r.value/100)));g.clearRect(0,0,600,440);p.forEach(([x,y],i)=>{g.beginPath();g.moveTo(...p[i%4==1||!i?0:i-1]);g.lineTo(x,y);g.strokeStyle='#80e3cb';g.lineWidth=4;g.stroke();g.beginPath();g.arc(x,y,i==4||i==8?12:6,0,7);g.fillStyle=i==4||i==8?'#ffbc68':'white';g.fill()});o.textContent=Math.hypot(p[4][0]-p[8][0],p[4][1]-p[8][1])<35?'Щипок • клик':'Пальцы разомкнуты • движение курсора'}r.oninput=draw;draw()</script>
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AirControl • Gesture Lab</title>
+<link rel="stylesheet" href="style.css">
+<header><strong><svg width="35" height="32" viewBox="0 0 35 32" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M3 26L16 5Q17 3 19 6L32 26M14 26L19 18"/></svg> AirControl</strong><button id="guide"></button><button id="lang">EN</button></header>
+<main>
+<section class="intro"><div><h1 id="title"></h1><p id="subtitle"></p></div><button id="start"></button></section>
+<article>
+<section class="monitor">
+<div class="screen"><canvas id="feed" width="640" height="480"></canvas><span id="mode"></span><span id="hand"></span></div>
+<div class="metrics"><div>FPS<b id="fps">—</b></div><div><span id="lat"></span><b id="ms">—</b></div><div><span id="gesture"></span><b id="state"></b></div></div>
+</section>
+<section class="lab">
+<div class="bar"><small id="practice"></small><b id="score"></b><button id="reset" aria-label="Reset">↻</button></div>
+<nav></nav><h2 id="task"></h2><p id="hint"></p>
+<div id="field"><div id="game"></div><i id="cursor" hidden></i></div>
+<div class="bar bottom"><span id="result" role="status"></span><button id="next"></button></div>
+</section>
+</article>
+<div class="controls"><label><span id="sens"></span> <input type="range" min="60" max="180" value="100" id="gain"><output>1.0×</output></label><button id="cal"></button></div>
+<p id="info" role="status"></p>
+<footer>AirControl <span>MediaPipe Hand Landmarker · Web</span></footer>
+</main>
+<script type="module" src="app.js"></script>
+</html>
