@@ -13,9 +13,11 @@ const engine=new Engine(input)
 const cam=new Camera(feed,frame,fail)
 const positions=[[.18,.63],[.5,.28],[.82,.64]]
 function render(){
- set("subtitle","Попробуйте пять жестов в браузере. Нужна только одна рука.","Try five gestures in your browser. All you need is one hand.")
+ set("subtitle","В полной версии AirControl жесты управляют мышью в приложениях Windows. В демо попробуйте пять жестов внутри тренировочного поля.","The full AirControl app controls the mouse across Windows apps. In this demo, try five gestures inside the practice area.")
  document.documentElement.lang=en?'en':'ru'
- set('lang','EN','RU')
+ set('badge','Интерактивное демо','Interactive demo')
+ document.title=tr('AirControl — интерактивное демо управления жестами','AirControl — interactive gesture demo')
+ set('lang' ,'EN','RU')
  set('guide','Обучение','Guide')
  set('title','Управляйте жестами','Control with gestures')
  set('practice','Тренировка','Practice')
@@ -182,7 +184,7 @@ function fail(err){
  }[err.name]||['Не удалось запустить камеру. Попробуйте ещё раз.','Camera unavailable. Try again.']
  ui.info.textContent=tr(...msg)
  ui.hand.textContent=tr('Ошибка камеры','Camera error')
- ui.subtitle.textContent=tr(...msg)
+ ui.hand.title=tr(...msg)
 }
 ui.start.onclick=async()=>{
  if(live||busy)return stop()

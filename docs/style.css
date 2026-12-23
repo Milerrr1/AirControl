@@ -82,3 +82,7 @@ footer{font-size:11px}
 }
 button{font-family:system-ui,sans-serif}
 @media(max-width:480px){nav button{font-size:11px}.done:before{content:""}nav button.done{border-bottom-color:var(--a)}}
+
+#badge{display:block;margin-bottom:8px}
+#subtitle{max-width:680px}
+@media(max-width:420px){footer{font-size:10px;gap:4px}#subtitle{font-size:13px}}
